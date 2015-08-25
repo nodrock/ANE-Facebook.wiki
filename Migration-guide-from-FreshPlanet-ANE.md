@@ -34,13 +34,19 @@ var fb:Facebook = Facebook.getInstance();
 FACEBOOK_APP_ID should be set here only if there is not this meta-data in Android application descriptor:
 <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="fb{YOUR_FB_APPLICATION_ID}"/>
 */
-fb.init(FACEBOOK_APP_ID); 
-if(fb.accessToken == null || fb.accessToken.permissions.indexOf(FACEBOOK_READ_PERMISSIONS) == -1){ // check for session and if there is one check if there is permission we need
-   fb.logInWithReadPermissions([FACEBOOK_READ_PERMISSIONS], handleOpenSession); // open session
-} 
+fb.init(FACEBOOK_APP_ID, onInitialized);
+
 ...
-if(fb.accessToken.indexOf(FACEBOOK_POST_PERMISSIONS) == -1){ // ask for post permissions only if you don't have them already
-   fb.logInWithPublishPermissions([FACEBOOK_POST_PERMISSIONS], callback);
+
+private function onInitialized():void
+{ 
+  if(fb.accessToken == null || fb.accessToken.permissions.indexOf(FACEBOOK_READ_PERMISSIONS) == -1){ // check for session and if there is one check if there is permission we need
+     fb.logInWithReadPermissions([FACEBOOK_READ_PERMISSIONS], handleOpenSession); // open session
+  } 
+  ...
+  if(fb.accessToken.indexOf(FACEBOOK_POST_PERMISSIONS) == -1){ // ask for post permissions only if you don't have them already
+     fb.logInWithPublishPermissions([FACEBOOK_POST_PERMISSIONS], callback);
+  }
 }
 ...
 fb.logOut();
